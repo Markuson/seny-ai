@@ -1,14 +1,17 @@
 # Commit summary
 
-Shared by every step that proposes a commit: closing a story, `/seny:fix`, `/seny:spike`, the document loop and Rauxa batches. It is also what `/seny:help summary` prints again on demand.
+Shared by every step that proposes a commit: closing an implement run, `/seny:fix`, `/seny:spike` and the document loop (one document or a group). It is also what `/seny:help summary` prints again on demand.
 
-It is **chat text**, never a file. Build it from what is on disk, not from memory of the conversation: before the commit, `git status --porcelain` and `git diff HEAD --stat` (plus untracked files) and the plan or document; after the commit, `git show --stat <sha>` and the review recorded in the plan. That is why it can be rebuilt any time, even after `/clear`.
+It is **chat text**, never a file. Build it from what is on disk, not from memory of the conversation: before the commit, `git status --porcelain` and `git diff HEAD --stat` (plus untracked files) and the spec or document; after the commit, `git show --stat <sha>` and the review recorded in the spec. That is why it can be rebuilt any time, even after `/clear`.
 
-## Story, fix or spike
+## Implement run, fix or spike
 
 ```
-<epic> <S#> · <title> — ready to commit            (fix: "Fix · <bug in a few words>")
+<epic> <stories> — ready to commit          (one story: "<epic> <S#> · <title>"; fix: "Fix · <bug in a few words>")
 
+Stories                                     (only when the run built more than one)
+- S1 <title> — <what it delivered, one line>
+- S2 <title> — …
 Changed
 - <path> — <what changed, a few words>              (group a folder when it has many files; docs too)
 Decisions taken during the work
@@ -20,7 +23,7 @@ Review
 - Checks vs baseline: <no new failures | …>
 
 What you should review
-1. By hand: <the manual part of Verify, or the manual steps of the fix>
+1. By hand: <the manual parts of the stories' Verify lines, merged into one checklist without repeats, or the manual steps of the fix>
 2. Look at: <path:lines> — <why: shared code, Approach adapted, a file outside the story's Files, a risky edge case the reviewer pointed at>
 3. Accepted on purpose: <should findings you chose not to fix, or "none">
 
@@ -28,9 +31,9 @@ Commit: <message>
 [C] Commit   [E] Edit the message   [N] I'll commit it myself
 ```
 
-"What you should review" is never generic: only items that come from the Verify line, the diff, the plan and the review record. If there is nothing worth a look beyond the manual checks, say "Nothing else stands out".
+"What you should review" is never generic: only items that come from the Verify line, the diff, the spec and the review record. If there is nothing worth a look beyond the manual checks, say "Nothing else stands out".
 
-## Document (or a Rauxa batch)
+## Document (or a group)
 
 ```
 <document> for <project or epic> — approved, ready to commit
@@ -46,7 +49,7 @@ Commit: docs: <add | update> <document> for <project or epic>
 [C] Commit   [E] Edit the message   [N] I'll commit it myself
 ```
 
-A Rauxa batch lists one `Decides` block per document, then one commit for the whole batch.
+A group lists one `Decides` block per document, then one commit for the whole group.
 
 The commit message always follows `${CLAUDE_PLUGIN_ROOT}/references/commits.md`.
 

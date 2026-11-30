@@ -1,6 +1,6 @@
 ---
 name: fix
-description: Quick fix for a bug or a small defect outside any plan. Reproduces it with a failing test, finds the root cause, applies the minimal fix, runs the checks against the baseline and gets an independent review.
+description: Quick fix for a bug or a small defect outside any spec. Reproduces it with a failing test, finds the root cause, applies the minimal fix, runs the checks against the baseline and gets an independent review.
 argument-hint: "<bug: what happens, what should happen, steps, error or log>"
 disable-model-invocation: true
 allowed-tools: Bash(bash ${CLAUDE_PLUGIN_ROOT}/scripts/state.sh) Bash(git status *) Bash(git diff) Bash(git diff HEAD*) Bash(git diff --stat*) Bash(git branch --show-current) Bash(git log *) Bash(git rev-parse *)
@@ -18,7 +18,7 @@ Bug: $ARGUMENTS
 ## Rules
 - Fix the cause, not the symptom. No workarounds that hide the error (empty catch, optional chaining over a value that should exist, a sleep for a race).
 - Minimal change. Don't refactor, rename or "improve" anything the bug doesn't need.
-- If the bug is in a story that is not `done` yet, stop and tell me to use `/seny:implement <id>` (fix round) instead.
+- If the bug is in a story that is not `done` yet, stop and tell me to use `/seny:implement <slug> <id>` (fix round) instead.
 - If the root cause is bigger than a fix — a design flaw, a data model change or migration, auth or permissions, changes across many modules — stop, explain it, and recommend `/seny:plan light <change>` or a new epic on the roadmap.
 - Follow the project rules and `<docs>/project/architecture.md` if it exists.
 - Never push. Commit only following my commit rule.
@@ -33,5 +33,5 @@ Bug: $ARGUMENTS
 6. **Fix.** Apply the minimal change. The reproduction test passes.
 7. **Check.** Run the project's checks and compare with `<docs>/project/baseline.md`, if any: only new failures block. Fix what fails; if it still fails after two attempts, stop and show me the error.
 8. **Look around.** Search for the same mistake elsewhere (same pattern, same misuse). List what you find; don't fix it here. Offer to add it to the tech debt table of `<docs>/project/codebase.md`, and write it only after my yes.
-9. **Review.** Follow steps 1–3 of `${CLAUDE_PLUGIN_ROOT}/references/review-loop.md` in fix mode (the bug is the acceptance criterion; results in chat, no plan) with **2 fix rounds**. Still CHANGES REQUESTED after them → stop and show me.
+9. **Review.** Follow steps 1–3 of `${CLAUDE_PLUGIN_ROOT}/references/review-loop.md` in fix mode (the bug is the acceptance criterion; results in chat, no spec) with **2 fix rounds**. Still CHANGES REQUESTED after them → stop and show me.
 10. **Report**: the root cause in 2 lines and the same pattern elsewhere if found, then the commit summary, fix form (`${CLAUDE_PLUGIN_ROOT}/references/commit-summary.md`; message per `${CLAUDE_PLUGIN_ROOT}/references/commits.md`), with its `[C] [E] [N]` menu.

@@ -32,7 +32,8 @@ for f in method + ["hooks/hooks.json"]:
 
 # Wording retired by past versions; the changelog may still mention it.
 retired = [r"templates/feature", r"docs/features", r"<docs>/features", r"\.seny/features", r"\bE\d+-S\d+\b",
-           r"project/research\.md", r"project-docs\.md", r"cleanup epic", r"Feature plan format", r"`react-native-skills`"]
+           r"project/research\.md", r"project-docs\.md", r"cleanup epic", r"Feature plan format", r"`react-native-skills`",
+           r"design-system\.md", r"Colla mode", r"colla\.md", r"rauxa\.md", r"Seny parallel", r"shape approved", r"templates/epic/plan\.md", r"close-story"]
 docs = ["README.md"] + glob.glob("guide/*.md") + glob.glob("examples/**/*.md", recursive=True)
 for f in method + docs + glob.glob("scripts/*.sh"):
     text = open(f).read()

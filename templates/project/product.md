@@ -37,4 +37,8 @@ Source: <the idea in chat | brief file path | BMAD PRD path>
 - (assumption) <...>
 
 ## Open questions
+
+## Complexity
+<filled at hand-over: each signal in a few words — roles, platforms, data, risk (auth, payments, personal data, minors, offline), integrations, hard-to-reverse decisions still open, open questions — and the level: low | medium | high>
+Planning: <seny | balanced | rauxa> (chosen YYYY-MM-DD)
 ```

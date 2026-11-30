@@ -1,13 +1,17 @@
 # Evolution templates
 
-An evolution changes how the app is built, not what it does: a framework or SDK upgrade, a JavaScript → TypeScript migration, unifying patterns, swapping a library, restructuring folders or packages. It lives in `<docs>/epics/<slug>/` like any epic, with `Type: evolution` in its plan.
+An evolution changes how the app is built, not what it does: a framework or SDK upgrade, a JavaScript → TypeScript migration, unifying patterns, swapping a library, restructuring folders or packages. It is an epic with `Type: evolution`: one `spec.md` in `<docs>/epics/<slug>/`, written in two runs. The first writes everything up to **Options** (Status: draft) and ends with my choice; the second adds the stories.
 
-## research.md (evolution)
+## spec.md, evolution sections
+
+These replace `Codebase` and come before `Decisions` and `Stories`:
 
 ```markdown
-# <Evolution name> — research
+# <Evolution name>
 
-Status: <draft | approved (YYYY-MM-DD)>
+Status: <draft | options chosen (YYYY-MM-DD) | approved (YYYY-MM-DD)>
+Size: <S | M | L>
+Branch: `refactor/<slug>`
 Type: evolution
 Kind: <upgrade | migration | unify pattern | library swap | restructure>
 
@@ -26,7 +30,7 @@ Kind: <upgrade | migration | unify pattern | library swap | restructure>
 | A | <...> | <strangler fig | expand-contract | adapter | feature flag | folder by folder | in place> | S/M/L | low/med/high | yes/partly/no |
 
 Recommendation: <option and why>
-Chosen: <option> (YYYY-MM-DD) <!-- set when I approve the research -->
+Chosen: <option> (YYYY-MM-DD) <!-- set when I choose; Status becomes "options chosen" -->
 
 ## Risks
 ## Open questions
@@ -41,10 +45,9 @@ Chosen: <option> (YYYY-MM-DD) <!-- set when I approve the research -->
 - **Folder by folder** — for language or lint migrations (e.g. `allowJs`, then `strict` per folder via tsconfig `include` or per-file checks).
 - **In place** — only for small, well-tested areas; still in small stories.
 
-## plan.md specifics (evolution)
+## Stories of an evolution
 
-Use the plan format (`templates/epic/plan.md`) with:
-- `Type: evolution` under the title.
+The stories follow `templates/epic/spec.md`, plus:
 - The first stories are **characterization tests** for the areas that will change (skip only where coverage is already good).
 - Every story leaves the app working and the checks no worse than the baseline.
 - Stories move the footprint in measurable slices ("migrate the cart module"), each with a `Progress:` line (`3/11 modules`).

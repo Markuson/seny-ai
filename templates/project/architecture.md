@@ -7,7 +7,7 @@ Format for `<docs>/project/architecture.md` (`<docs>` is the Seny docs root). Ap
 
 Status: <draft | approved (YYYY-MM-DD)>
 Last updated: <YYYY-MM-DD> by <epic slug, "project plan" or "codebase analysis">
-Design system: <`design-system.md` | declined on <YYYY-MM-DD> | not applicable (no UI)>
+Design: <`design.md` | declined on <YYYY-MM-DD> | not applicable (no UI)>
 
 <In a brownfield project this describes the code as it is, with real versions from package.json.>
 

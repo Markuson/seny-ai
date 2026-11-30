@@ -58,7 +58,10 @@ for lock in pnpm-lock.yaml package-lock.json yarn.lock bun.lockb bun.lock; do
 done
 echo "package.json: $pkg · lockfiles:${locks:- none}"
 
-# Document status: the first "Status:" line of a document (draft, approved, shape approved)
+# An epic's document: spec.md (plan.md in projects started before 1.0)
+specof() { if [ -f "$root/epics/$1/spec.md" ]; then echo "$root/epics/$1/spec.md"; else echo "$root/epics/$1/plan.md"; fi; }
+
+# Document status: the first "Status:" line of a document (draft, approved, options chosen)
 docstatus() {
   st=$(grep -m1 -E '^Status:' "$1" 2>/dev/null | sed -E 's/^Status:[[:space:]]*//; s/[[:space:]]*\(.*//; s/[[:space:]]+$//')
   printf '%s' "${st:-no status}"
@@ -66,7 +69,7 @@ docstatus() {
 
 # Project docs, each with its status
 project=""
-for f in product codebase architecture design-system roadmap; do
+for f in product codebase architecture design design-system roadmap; do
   [ -f "$root/project/$f.md" ] && project="$project $f.md ($(docstatus "$root/project/$f.md"))"
 done
 echo "Project docs:${project:- none}"
@@ -79,7 +82,7 @@ echo "Project docs:${project:- none}"
 # worked in parallel each record theirs, so they never fight over one file.
 cur_epic=""
 if [ -n "$branch" ]; then
-  for pl in "$root"/epics/*/plan.md; do
+  for pl in "$root"/epics/*/spec.md "$root"/epics/*/plan.md; do
     [ -f "$pl" ] || continue
     if grep -m1 -E '^Branch:' "$pl" | grep -qF "\`$branch\`"; then cur_epic=$(basename "$(dirname "$pl")"); break; fi
   done
@@ -125,22 +128,10 @@ for f in CLAUDE.md CLAUDE.local.md "$root/CLAUDE.md"; do
 done
 echo "Review mode: ${mode:-auto}"
 
-# Parallel work: "Seny parallel: suggest | off · max N" in the project rules (default suggest, max 2)
-par=""; pmax=""
-for f in CLAUDE.md CLAUDE.local.md "$root/CLAUDE.md"; do
-  [ -f "$f" ] || continue
-  line=$(grep -m1 -E '^[-* ]*Seny parallel:' "$f")
-  [ -z "$line" ] && continue
-  par=$(printf '%s' "$line" | sed -nE 's/.*Seny parallel:[[:space:]]*`?(suggest|off)`?.*/\1/p')
-  pmax=$(printf '%s' "$line" | sed -nE 's/.*max[[:space:]]*([0-9]+).*/\1/p')
-  break
-done
-par=${par:-suggest}; pmax=${pmax:-2}
-
-# Epic status, derived from its plan (the roadmap has no status column to keep in sync):
+# Epic status, derived from its spec (the roadmap has no status column to keep in sync):
 # no folder → todo · stories all done → done · anything else → in-progress
 epicstatus() {
-  d="$root/epics/$1"; pl="$d/plan.md"
+  d="$root/epics/$1"; pl=$(specof "$1")
   [ -d "$d" ] || { echo todo; return; }
   if [ -f "$pl" ]; then
     t=$(grep -cE '^#### S[0-9]+ ' "$pl"); n=$(grep -E '^#### S[0-9]+ ' "$pl" | grep -c '`done`[[:space:]]*$')
@@ -149,8 +140,7 @@ epicstatus() {
   echo in-progress
 }
 
-# Roadmap: only what is not done. Status is derived from each epic's plan.
-ready=""; nready=0
+# Roadmap: only what is not done. Status is derived from each epic's spec.
 if [ -f "$root/project/roadmap.md" ]; then
   rows=$(grep -E '^\| *[0-9]+ *\|' "$root/project/roadmap.md" |
     awk -F'|' '{ for (i = 2; i <= NF; i++) gsub(/^[ \t]+|[ \t]+$/, "", $i); print $2 "|" $3 "|" $4 "|" $5 "|" $7 }')
@@ -169,38 +159,11 @@ EOF_ROWS
     s1=$(st "$slug")
     if [ "$s1" = done ]; then ndone=$((ndone + 1)); continue; fi
     lines="$lines  $num $slug ($type, $size) <- ${deps:-—} · \`$s1\`"$'\n'
-    # Ready: todo, and every dependency done ("all above": every earlier row done)
-    [ "$s1" = todo ] || continue
-    ok=1
-    case "$deps" in
-      ""|"—"|"-") ;;
-      "all above"*)
-        while IFS='|' read -r n2 s2 _ _ _; do
-          [ -n "$s2" ] && [ "$n2" -lt "$num" ] && [ "$(st "$s2")" != done ] && ok=0
-        done <<EOF_ROWS
-$rows
-EOF_ROWS
-        ;;
-      *)
-        for dep in $(printf '%s' "$deps" | tr ',' ' '); do
-          [ "$(st "$dep")" = done ] || ok=0
-        done ;;
-    esac
-    [ $ok = 1 ] && { ready="$ready $slug"; nready=$((nready + 1)); }
   done <<EOF_ROWS
 $rows
 EOF_ROWS
   echo "Roadmap: $ndone done"
   [ -n "$lines" ] && printf '%s' "$lines"
-fi
-
-# Parallel opportunities: only when it applies and the project hasn't turned it off.
-if [ "$par" = suggest ] && [ $nready -ge 2 ]; then
-  echo "Parallel: $nready epics ready to start at once (${ready# }) · max $pmax at a time"
-fi
-if [ -n "$top" ]; then
-  wts=$(git worktree list --porcelain 2>/dev/null | awk '/^worktree /{w=$2} /^branch /{sub("refs/heads/","",$2); print "  " $2 " — " w}')
-  [ "$(printf '%s\n' "$wts" | grep -c .)" -gt 1 ] && { echo "Worktrees:"; printf '%s\n' "$wts"; }
 fi
 
 # Epics: one line each with size, documents and story counts; finished ones collapsed.
@@ -212,9 +175,9 @@ open_stories=""
 for d in "$root"/epics/*/; do
   [ -d "$d" ] || continue
   slug=$(basename "$d")
-  plan="$d/plan.md"
+  plan=$(specof "$slug")
   docs=""
-  for f in research plan design; do
+  for f in spec research plan design; do
     [ -f "$d/$f.md" ] && docs="$docs $f.md ($(docstatus "$d/$f.md"))"
   done
   size=""; type=""

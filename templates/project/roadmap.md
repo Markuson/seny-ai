@@ -9,12 +9,12 @@ Status: <draft | approved (YYYY-MM-DD)>
 
 | # | Epic | Type | Size | Goal | Depends on |
 |---|---|---|---|---|---|
-| 1 | foundation | epic | L | Base app running and deployed | — |
+| 1 | foundation | epic | M | Base app running and deployed | — |
 | 2 | <slug> | epic | <S/M/L> | <one line> | foundation |
 | 3 | <slug> | evolution | <S/M/L> | <one line> | — |
 
 ## Epic notes
-<Up to 3 lines per epic: decisions already taken about it, and pointers to where its detail lives (`product.md#section`, `inputs/<file>.md`). A size-S plan reads its row and these notes instead of the whole product document.>
+<Up to 3 lines per epic: decisions already taken about it, and pointers to where its detail lives (`product.md#section`, `inputs/<file>.md`). An epic's spec starts from its row and these notes instead of the whole product document.>
 
 ### <slug>
 - <decision or pointer>
@@ -27,12 +27,12 @@ Each row is an **epic**: one deliverable capability, one branch, one pull reques
 
 Types: `epic` (new behaviour) or `evolution` (how the app is built: `/seny:evolve`).
 
-Size decides how much planning the epic gets:
+Size is how much planning the epic needs, not a number of stories (an epic has as many as it needs):
 
-| Size | Stories | Process |
+| Size | When | Spec |
 |---|---|---|
-| S | 1–3 | `/seny:plan <slug>` only, one pass |
-| M | 4–8 | `/seny:research <slug>` → `/seny:plan <slug>` |
-| L | more than 8 | research, then the plan in two passes (shape, then stories); consider splitting it |
+| S | clear and small: little to decide | short spec, at most one round of questions |
+| M | the usual epic | spec with a normal interview |
+| L | many decisions or unknowns | deeper interview, open questions, maybe a spike first; split it only if it has parts that could ship as separate pull requests |
 
-No status column: the state derives it from each epic's plan (`todo` without a folder, `done` when every story is done, `in-progress` otherwise), so epics worked in parallel never fight over this file. `Depends on` lists slugs (comma-separated), `—`, or `all above`; epics whose dependencies are done can run in parallel (Colla mode).
+No status column: the state derives it from each epic's spec (`todo` without a folder, `done` when every story is done, `in-progress` otherwise). `Depends on` lists slugs (comma-separated), `—`, or `all above`.
