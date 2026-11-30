@@ -18,10 +18,10 @@ My personal rules decide *when* to commit, not the format.
 - S1 <what it delivered>
 - S2 <what it delivered>
 ```
-- **Suffix**: the epic and the stories of the run: `(streaks S3)`, `(hero S1–S3)` for a range, `(about S1, S3)` otherwise; `(<slug>)` for a light spec; nothing for fixes, documents and spikes.
+- **Suffix**: the epic and the stories of the run: `(streaks S3)`, `(hero S1–S3)` for a range, `(about S1, S3)` otherwise; `(<slug>)` for a light spec; `(<epic> <S#>)` of the story it touches for a tweak after the commit; nothing for fixes, documents and spikes.
 - **Description**: for several stories, the outcome they add up to (`hero section with CTAs and social links`).
 - **Description**: in the repo language of `Seny language:` (English without that line), imperative, lowercase start, no final period, at most 60 characters. What the user or the project gains, not how: `show streak badge on habit card`, not `add StreakBadge component and slot`.
-- **Body**: one line per story when the run built more than one (`- S2 Download CV and View projects buttons, with analytics events`); for one story, optional, up to 5 lines of key changes. Never a copy of the spec.
+- **Body**: one line per story when the run built more than one (`- S2 Download CV and View projects buttons, with analytics events`); for one story, optional, up to 5 lines of key changes. Tweaks made before the commit add one line: `- Tweaks: centred hero headlines, larger CTA gap`. Never a copy of the spec.
 - Trailers (co-author lines and similar) as Claude Code or the user's settings add them.
 
 ## Type, by rule
@@ -32,7 +32,8 @@ My personal rules decide *when* to commit, not the format.
 | A story with only configuration or tooling (`Tests: none`, no behaviour) | `chore` |
 | A story with only tests (characterization) | `test` |
 | `/seny:fix` | `fix` |
-| Seny documents, one or a Rauxa batch | `docs` |
+| A tweak after its run was committed (`references/tweaks.md`) | `fix` |
+| Seny documents, one or a planning group | `docs` |
 | Spike code, on its spike branch, never merged | `chore` |
 
 If a story fits two rows, the first one wins. A run with several stories takes the type of the highest row any of them reaches.
@@ -49,4 +50,5 @@ If a story fits two rows, the first one wins. A run with several stories takes t
 - `chore: wire lint, typecheck and format scripts (foundation S2)`
 - `test: pin current price formatting (checkout S1)`
 - `fix: count streaks in the family time zone`
+- `fix: center hero headlines as a block (hero S1)`
 - `chore: spike background ble reconnection on android`

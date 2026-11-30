@@ -52,7 +52,7 @@ Seny-driven development is the grandmother in the room. Understand first. Decide
 2. **Plan** decides. For the project: architecture, design, roadmap. For each epic: one `spec.md` with its decisions and its stories, each with acceptance criteria, an `Approach` (how to build it) and a `Verify` line (how to prove it works).
 3. **Implement** builds one story, several, or the whole epic in one run. Each story is built by a fresh `seny:implementer` agent with a clean context: characterization tests first if the code is untested, red-green-refactor where there's logic, then the project's checks against the baseline.
 4. **Review** is done once for the whole run, by a separate reviewer agent that never saw the conversation. By default `/seny:implement` calls it on its own and fixes the blockers once.
-5. **You** check it by hand and say "done". Seny shows one summary of the run (per story: what changed, what the review found, what you should look at) and proposes **one commit** with a detailed message (`feature: hero section with call to action (hero S1–S3)`). You make it, or tell Seny to. Lost the summary? `/seny:help summary` brings it back.
+5. **You** check it by hand. Don't like a detail now that you see it? Just say so ("center the headlines as a block"): that's a **tweak**, applied on the spot, with `design.md` and the spec updated to match. No trip back to planning. Then you say "done". Seny shows one summary of the run (per story: what changed, what the review found, what you should look at) and proposes **one commit** with a detailed message (`feature: hero section with call to action (hero S1–S3)`). You make it, or tell Seny to. Lost the summary? `/seny:help summary` brings it back.
 
 **Planning at the pace you need.** A new app's planning makes as many stops as its complexity deserves. Seny measures it from the product research (roles, platforms, data, risk, integrations, open decisions) and recommends a mode; you choose:
 
@@ -110,6 +110,7 @@ Seny's whole personality is *"how much is enough"*, so it has a command for exac
 | Track | When | What you run |
 |---|---|---|
 | 🟢 **Direct** | A typo, a config value. Not a bug. | Nothing. Just ask Claude. Seny approves. |
+| ✏️ **Tweak** | "Now that I see it, I want it different": layout, spacing, copy | Nothing. Just say it: applied, checked, docs synced |
 | 🔧 **Fix** | A bug outside any plan | `/seny:fix` |
 | 🧪 **Spike** | "Can this library / device / API even do X?" | `/seny:spike` → then the right track |
 | 🪶 **Light** | One clear change outside the roadmap, a story or two | `/seny:plan light` → implement |

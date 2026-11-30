@@ -32,9 +32,9 @@ Still CHANGES REQUESTED when no rounds are left → stop.
 - **CHANGES REQUESTED** → set the stories with blockers to `in-progress`. Show me the blockers and the `should` findings. Next: `/seny:implement <those story ids>` (a fix round).
 - **APPROVED** → the stories stay in `review`. Show me the verdict, the `should` findings, and one checklist merging the manual parts of their `Verify:` lines (what I should check by hand). Then:
   ```
-  [D] Done: close the run   [F] Fix a should first   [W] Wait, I'll check it by hand first
+  [D] Done: close the run   [T] Tweak something (or just write it)   [F] Fix a should first   [W] Wait, I'll check it by hand first
   ```
-  `D` → follow `${CLAUDE_PLUGIN_ROOT}/references/close-run.md`. `F` → set the stories involved `in-progress`; next is `/seny:implement <those story ids>`. `W` → stop; later `/seny:review done` closes it.
+  `D` → follow `${CLAUDE_PLUGIN_ROOT}/references/close-run.md`. `T`, or any change I describe after seeing the result → follow `${CLAUDE_PLUGIN_ROOT}/references/tweaks.md`, then this menu again. `F` → set the stories involved `in-progress`; next is `/seny:implement <those story ids>`. `W` → stop; later `/seny:review done` closes it.
 - In both cases:
   - If the reviewer proposed E2E tests, show the proposal and ask whether to run or write them. Do nothing with E2E until I decide.
   - If it flagged an undocumented architecture or design change, ask whether to record it in the project docs or treat it as a finding.

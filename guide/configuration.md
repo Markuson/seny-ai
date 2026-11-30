@@ -151,6 +151,7 @@ Either way, **only you** move a story to `done`.
 | A run with only configuration or tooling | `chore` |
 | A run with only tests (characterization) | `test` |
 | A fix | `fix` |
+| A tweak after its run was committed | `fix` |
 | Seny documents (one, or a planning group) | `docs` |
 | Spike code (on its branch, never merged) | `chore` |
 

@@ -7,7 +7,7 @@ It is **chat text**, never a file. Build it from what is on disk, not from memor
 ## Implement run, fix or spike
 
 ```
-<epic> <stories> — ready to commit          (one story: "<epic> <S#> · <title>"; fix: "Fix · <bug in a few words>")
+<epic> <stories> — ready to commit          (one story: "<epic> <S#> · <title>"; fix: "Fix · <bug in a few words>"; tweak after the commit: "Tweak · <what>")
 
 Stories                                     (only when the run built more than one)
 - S1 <title> — <what it delivered, one line>
@@ -16,6 +16,8 @@ Changed
 - <path> — <what changed, a few words>              (group a folder when it has many files; docs too)
 Decisions taken during the work
 - <decision, or "Approach adapted: …">              (omit if none)
+Tweaks after seeing it                      (omit if none; from the `Tweak` lines of the spec)
+- <what> — docs synced: <design.md#screen-…, spec S2 criterion…>
 
 Review
 - <APPROVED | CHANGES REQUESTED> <after N fix rounds> (<blockers fixed, in a few words>)

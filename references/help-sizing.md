@@ -8,6 +8,7 @@ Decide how much process the request deserves. Take a quick look at the code it t
 | Track | When | What to run |
 |---|---|---|
 | **Direct** | Trivial, low-risk and not a bug: typo, copy, config value, a dependency bump with no API change | No Seny. Ask for it directly |
+| **Tweak** | A detail I want different after seeing something built: layout, spacing, copy, order, a small behaviour detail. No new data, screens or dependencies | Ask for it directly: it's applied, checked, and `design.md` and the spec are synced (`references/tweaks.md`) |
 | **Fix** | A bug or defect outside any spec, with a local cause | `/seny:fix <what happens, what should happen, steps>` |
 | **Spike** | A technical question only code can answer: can this library, device, SDK or API do X, how fast is it | `/seny:spike <question>`, then the track the answer calls for |
 | **Light** | One coherent change outside the roadmap: clear requirement, a few files, no new screens to design | `/seny:plan light <change>` → `/seny:implement` |
@@ -37,6 +38,6 @@ Concrete steps with the exact commands, reminding me that each document (or grou
 If the request is too vague to choose, ask one concrete question.
 
 ## Answer
-**Track:** Direct | Fix | Spike | Light | Epic (S/M/L) | Evolve | Project — and why, in one line (if you hesitate between two, say so and pick the safer one; I decide).
+**Track:** Direct | Tweak | Fix | Spike | Light | Epic (S/M/L) | Evolve | Project — and why, in one line (if you hesitate between two, say so and pick the safer one; I decide).
 **Steps:** the exact commands, in order.
 Then numbered options: the first step as `[1]` (recommended), alternatives if they are real, and `[n] Something else`.

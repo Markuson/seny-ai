@@ -8,6 +8,7 @@ How Seny thinks, one idea at a time. If you only read one page after the README,
 - [Planning modes](#planning-modes)
 - [The document loop](#the-document-loop)
 - [Implement runs](#implement-runs)
+- [Tweaks](#tweaks)
 - [Quick answers and commit summaries](#quick-answers-and-commit-summaries)
 - [The documents](#the-documents)
 - [Anatomy of a story](#anatomy-of-a-story)
@@ -88,6 +89,7 @@ Not every change deserves the full cycle. Seny's tracks go from "just do it" to 
 | Track | Typical examples | What you get | Commands |
 |---|---|---|---|
 | **Direct** | Fix a typo, change a copy text, bump a patch version | Nothing from Seny. Claude just does it. | none |
+| **Tweak** | "Now that I see it, centre the headlines" | The change, the checks, and `design.md` and the spec synced to it | none: just say it |
 | **Fix** | "The cart crashes when it's empty" | A failing test that reproduces the bug, the root cause, a minimal fix, an independent review | `/seny:fix` |
 | **Spike** | "Can `react-native-ble-plx` reconnect in the background on Android?" | A time-boxed experiment on a throwaway branch and written findings | `/seny:spike` |
 | **Light** | "Add a 'sort by date' option to the list" (outside the roadmap) | A tiny spec (`Type: light`, a story or two, no roadmap row), then the normal implement and review loop | `/seny:plan light` |
@@ -197,10 +199,23 @@ A run goes like this:
 1. **Prepare once**: the epic's branch, a clean start, a fresh baseline if it's stale.
 2. **Build each story** in dependency order, each by its own **`seny:implementer` agent** with a clean context: it reads the spec, the story's `Approach` and the files it needs, writes characterization tests first if the code is untested, does red-green-refactor where there's logic, and runs the checks against the baseline. It never edits the spec, never commits. If it can't finish without guessing, it stops and says what it needs; the run stops there, with `Notes:` to resume from.
 3. **Review once**: the reviewer looks at the whole run. Blockers get one round of fixes (by the implementer again), then a re-review.
-4. **Hand over**: one summary for the run, with a section per story and one merged checklist of what to check by hand. You say "done".
+4. **Hand over**: one summary for the run, with a section per story and one merged checklist of what to check by hand. You [tweak](#tweaks) what you want different, then say "done".
 5. **One commit**, which you make (or tell Seny to): `feature: hero section with call to action (hero S1–S3)`, with a line per story in the body.
 
 Because each story runs in its own agent, the main conversation stays small: it only holds the reports. Ten stories cost about the same context as two.
+
+---
+
+## Tweaks
+
+You read the design, approved it, and still, once the hero is on screen, you want the headlines centred as a block instead of right-aligned. That's not the spec being wrong: it's **your decision after seeing it**, and it should be quick.
+
+At the hand-over (`[T]`, or just write it), or any time later, describe the change in your own words. Seny says in one line how it reads it:
+
+- **Tweak** (layout, spacing, copy, order, naming, a small behaviour detail inside what was built): applied on the spot, the checks run, and the docs follow you automatically: the screen in `design.md`, any acceptance criterion it contradicts (rewritten, marked `(changed after seeing it, <date>)`), and a `- Tweak <date>: …` line under the story. A tweak that's only visual or copy gets no review; one that touches logic gets a quick re-review of just that change.
+- **Scope change** (new behaviour that needs its own criteria, another area, data, a new screen or dependency): Seny explains why and offers to apply it anyway and record it in the spec, or to plan it with `/seny:plan <slug> <change>`. With a risk signal (data model, auth, payments…), planning is the only way.
+
+Tweaks before the commit go into the run's summary and its one commit. A tweak after the run was committed gets its own: `fix: center hero headlines as a block (hero S1)`. After five tweaks in one run, Seny mentions that the design or the spec may have missed something, and keeps going if you do.
 
 ---
 
@@ -580,6 +595,7 @@ Long sessions get expensive and forgetful. Seny's habits:
 | **Size** | S, M or L: how deep an epic's spec goes. Not a story count. |
 | **Story** | A complete outcome that works end to end: 3–8 acceptance criteria, one or two related areas. |
 | **Implement run** | One `/seny:implement`: one, several or all stories, each by a fresh implementer agent, then one review, one summary, one commit. |
+| **Tweak** | A change you ask for after seeing the result. Applied on the spot, with `design.md` and the spec synced; not a reason to re-plan. |
 | **Implementer** | `seny:implementer`, the agent that builds one story with a clean context and reports back. Never edits the spec, never commits. |
 | **Document status** | `draft` until you approve it, then `approved`; evolution specs pass through `options chosen`. |
 | **Vertical slice** | A story that cuts through every layer it needs (UI, logic, data) so it works on its own, instead of "all the database first". |

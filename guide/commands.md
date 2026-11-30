@@ -175,11 +175,11 @@ Add the slug when you're not on the epic's branch (`/seny:implement streaks s2`)
 2. **Prepares once.** On the default branch, proposes the spec's branch and waits. Uncommitted changes that aren't this run's → asks you to commit or stash them, so the review sees one run. A missing or stale baseline is re-recorded on a clean tree.
 3. **Builds each story** with a fresh **`seny:implementer`** agent: it reads the story's `Approach`, `Files`, `Verify` and `Design`, `architecture.md` (and the rule for new code of any area **In transition**), `design.md` for UI, and the baseline; writes characterization tests first on untested code; builds per the `Tests` mode (`tdd`: red, shown to fail for the right reason → green → refactor; `after`; `none`); runs the checks against the baseline (only new failures block; two attempts, then it stops). It reports back; the run updates the spec (ticks, status → `review`, `Notes` removed, evolution progress). If an implementer stops, the run stops there, with `Notes:` under that story.
 4. **Review** (mode `auto`): one [review](concepts.md#reviews) for the whole run, one fix round by the implementer, then a cheaper re-review of just the fixes. Mode `manual`: tells you to run `/seny:review`.
-5. **Hands over** the run's summary: per story what changed and the verdict, checks vs baseline, and one merged list of what to check by hand. Asks whether the stories are done.
+5. **Hands over** the run's summary: per story what changed and the verdict, checks vs baseline, and one merged list of what to check by hand. Then `[D] Done · [T] Tweak · [F] Fix a should · [W] Wait`. Any change you describe after seeing the result is a [tweak](concepts.md#tweaks): applied, checked, `design.md` and the spec synced, and back to this menu.
 
 When you say yes, it [closes the run](#closing-a-run).
 
-**Never:** goes outside a story's scope (it proposes a spec change instead), adds a dependency without asking, edits a characterization test to make it pass, marks a story `done`, or commits without your yes.
+**Never:** goes outside a story's scope on its own (it proposes a spec change instead; your tweaks are different), adds a dependency without asking, edits a characterization test to make it pass, marks a story `done`, or commits without your yes.
 
 ---
 
@@ -197,7 +197,7 @@ When you say yes, it [closes the run](#closing-a-run).
 
 **Steps:** finds the stories (the ids, or every one in `review`), works out the diff (uncommitted changes plus untracked files, or your range), launches `seny:reviewer`, records the result under the last story of the run (nits stay in chat), and hands over:
 - **CHANGES REQUESTED** → those stories back to `in-progress`; next is `/seny:implement <ids>`.
-- **APPROVED** → shows the `should` findings and the manual checks, and asks whether the stories are done.
+- **APPROVED** → shows the `should` findings and the manual checks, and asks whether the stories are done; `[T]` tweaks are welcome here too.
 - Either way: E2E tests proposed by the reviewer are shown and wait for your decision; undocumented architecture changes are offered for the project docs.
 
 **Never:** reviews code itself or fixes anything.
@@ -207,6 +207,7 @@ When you say yes, it [closes the run](#closing-a-run).
 ### Closing a run
 
 When you confirm "done" (here or at the end of `/seny:implement`):
+0. A last tweak? Applied first, then back here.
 1. If you want a `should` fixed first, its story goes back to `in-progress`.
 2. The stories become `done`.
 3. If the whole epic is done: approved app-wide changes are checked in the project docs (the roadmap shows the epic as `done` on its own), evolutions get their **In transition** row retired (after checking the old pattern is gone), and you get a **PR title and body** ready to paste.
@@ -292,6 +293,6 @@ Only what fits right now is offered. It checks, in order: setup missing, a story
 
 **`summary`:** rebuilds the [commit summary](concepts.md#quick-answers-and-commit-summaries) of a run, fix or document from git and the spec. With ids (`summary foundation S1-S3`, `summary architecture`) it goes straight there; without one it offers the recent ones as numbered choices.
 
-**Something you want to do:** sizes it (Direct, Fix, Spike, Light, Epic S/M/L, Evolve or Project), says why in one line, and gives the steps, with the first one as option `[1]`.
+**Something you want to do:** sizes it (Direct, Tweak, Fix, Spike, Light, Epic S/M/L, Evolve or Project), says why in one line, and gives the steps, with the first one as option `[1]`.
 
 **A question about Seny** ("what's the baseline?"): answers from this guide, briefly, pointing to the section to read more.

@@ -19,7 +19,7 @@ You orchestrate a **run**: you choose the stories, prepare the ground, have the 
 
 ## Rules
 - The spec is `<docs>/epics/<slug>/spec.md` (`plan.md` in projects started before 1.0) and must be `Status: approved`; otherwise stop and tell me which `/seny:plan` run finishes it. No epic in the input: the epic in progress; several → ask.
-- Stay inside the stories of the run. If a story needs something outside its scope, or the spec turns out to be wrong, stop and propose a change (`/seny:plan <slug> <change>`) instead of improvising.
+- Stay inside the stories of the run. If a story needs something outside its scope, or the spec turns out to be wrong, stop and propose a change (`/seny:plan <slug> <change>`) instead of improvising. That rule is for what *you* find. A change *I* ask for after seeing the result is a tweak: `${CLAUDE_PLUGIN_ROOT}/references/tweaks.md`, never a reason to send me to `/seny:plan`.
 - Dependencies: only those listed in the spec's `Dependencies:`; any other needs my yes first, with its reason and the simpler alternative.
 - Never push. **One commit for the whole run**, after my yes (`references/close-run.md`).
 - **Review mode**: printed in the state (default `auto`). `manual` for this run if the target says `no-review` or I asked not to review in this session.
@@ -54,7 +54,7 @@ For each story of the run, in order:
 
 ## 4. Review the run
 - `auto` → follow `${CLAUDE_PLUGIN_ROOT}/references/review-loop.md` with **1 fix round**, on the diff of the whole run. A fix round is done by the `seny:implementer` agent too, with the blockers as its task.
-- `manual` → next: `/seny:review`.
+- `manual` → show me what to check by hand (the manual parts of the `Verify:` lines) and offer `[T]` tweaks before I run `/seny:review`.
 
 ## 5. Hand over
-The review loop ends with the commit summary of the run and `[D] [F] [W]`; on `[D]`, follow `${CLAUDE_PLUGIN_ROOT}/references/close-run.md`.
+The review loop ends with `[D] [T] [F] [W]`. On `[T]`, or any change I describe after seeing the result, follow `${CLAUDE_PLUGIN_ROOT}/references/tweaks.md` and show the menu again; on `[D]`, follow `${CLAUDE_PLUGIN_ROOT}/references/close-run.md`.

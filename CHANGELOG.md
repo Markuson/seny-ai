@@ -2,6 +2,18 @@
 
 All notable changes to Seny. Versions follow [semver](https://semver.org/): while Seny is `0.x`, minor versions may change commands or document formats.
 
+## [1.1.0] — 2026-11-30
+
+Changing your mind after seeing it is quick.
+
+### Added
+- **Tweaks** (`references/tweaks.md`): a change you ask for after seeing the result (layout, spacing, copy, order, a small behaviour detail) is applied on the spot instead of sending you back to `/seny:plan`. The checks run; a tweak that touches logic gets a quick re-review of just that change, a visual or copy one none. `design.md` and the spec are synced automatically (a contradicted criterion is rewritten and marked `(changed after seeing it, <date>)`), and a `- Tweak <date>: …` line is recorded. A scope change is told apart in one line, with `[A]` apply and record or `[P]` plan (planning only, with a risk signal). After five tweaks in a run, Seny suggests reviewing the design or spec, without blocking.
+- `[T] Tweak` in the hand-over of `/seny:implement` and `/seny:review`, and a "Tweaks after seeing it" section in the run's summary. A **Tweak** track in `/seny:help`.
+
+### Changed
+- The project rules tell a change *you* ask for after seeing the result (a tweak) apart from the code contradicting the spec (stop and propose a change). Refresh the `## Seny` lines from `templates/CLAUDE.project.md`.
+- A tweak after its run was committed gets its own commit, type `fix`: `fix: center hero headlines as a block (hero S1)`.
+
 ## [1.0.0] — 2026-11-30
 
 Seny 1.0: more agile, same essence. Spec-driven, on a token diet, and you own the commits and the pull requests.

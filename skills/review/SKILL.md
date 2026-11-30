@@ -18,7 +18,7 @@ Input: $ARGUMENTS
 When the review mode is `auto`, `/seny:implement` already ran the reviewer. Use this command to review again after manual changes, to review a git range, to review in `manual` mode, or to close an approved run.
 
 ## Rules
-- You do not review the code yourself and you do not fix anything. The `seny:reviewer` subagent reviews; you orchestrate, record and ask.
+- You do not review the code yourself and you do not fix findings. The `seny:reviewer` subagent reviews; you orchestrate, record and ask. The exception is a **tweak**: a change I ask for after seeing the result, at the hand-over → `${CLAUDE_PLUGIN_ROOT}/references/tweaks.md`.
 - Only I can move a story to `done`.
 
 ## Steps

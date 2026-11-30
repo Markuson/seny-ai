@@ -72,6 +72,9 @@ Yes, one after the other: each epic has its own branch, so commit (or stash) bef
 **A story stopped half-way.**
 Each story runs in its own implementer agent, so context rarely runs out. When an implementer stops (a question only you can answer, a check it can't fix), the run writes `Notes:` under the story (done so far, decisions, next step). Run `/seny:implement` again: it resumes from the notes. If a session ended abruptly before the notes were written, the story is still `in-progress`; implement will read the diff and carry on.
 
+**I don't like a detail now that I see it. Do I have to re-plan?**
+No. Say what you want ("center the headlines as a block"): it's a [tweak](concepts.md#tweaks). Seny applies it, runs the checks, and updates `design.md` and the spec to match, so the docs never drift. Only a real change of scope (new behaviour, data, screens, dependencies) goes through `/seny:plan`, and Seny tells you why in one line.
+
 **I want to change a story's acceptance criteria.**
 If it's still `todo`: `/seny:plan <slug> <change>`, or edit `spec.md` by hand, it's your file. If it's already started, prefer a new story for the extra work, so the review of the current one stays meaningful.
 
