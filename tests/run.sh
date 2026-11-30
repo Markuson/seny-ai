@@ -48,11 +48,11 @@ g commit -qam baseline; out=$(bash "$STATE")
 has "Watch out: you are on the default branch" example-main
 git checkout -qb feature/streaks; out=$(cd apps/mobile && bash "$STATE")
 has "Branch: feature/streaks (default: main)" example; hasnt "Watch out" example
-has "product.md (approved) architecture.md (approved) design-system.md (approved) roadmap.md (approved)" example
+has "product.md (approved) architecture.md (approved) design.md (approved) roadmap.md (approved)" example
 has "Baseline: current" example; has "Review mode: auto" example; has "Roadmap: 1 done" example
 has "2 streaks (epic, M) <- foundation · \`in-progress\`" example; hasnt "Show and keep streaks" example
-has "streaks (M): 1/4 done · 1 review · 1 in-progress · 1 todo · research.md (approved) plan.md (approved) design.md (approved)" example
-has "Done epics (1): foundation" example; has "streaks S2 · Count the current streak — \`review\`" example
+has "streaks (M): 1/3 done · 1 in-progress · 1 todo · spec.md (approved)" example
+has "Done epics (1): foundation" example; has "streaks S2 · Show the streak on the habit card — \`in-progress\`" example
 hasnt "streaks S1 " example
 # a teammate's commit arrives: the baseline goes stale
 echo x > other.txt; git add -A; git -c user.email=ana@x -c user.name=ana commit -qm teammate; out=$(bash "$STATE")

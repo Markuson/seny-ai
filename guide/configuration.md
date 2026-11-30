@@ -9,12 +9,12 @@ Everything you can set up, where it lives, and why. Seny works with zero configu
 - [Project rules: the project's `CLAUDE.md`](#project-rules)
 - [Review mode](#review-mode)
 - [Commits](#commits)
-- [Parallel work (Colla mode)](#parallel-work-colla-mode)
+- [Languages](#languages)
 - [Permissions](#permissions)
 - [The safety hook](#the-safety-hook)
 - [Private mode](#private-mode)
 - [Monorepos](#monorepos)
-- [Companion skills](#companion-skills)
+- [Design skills](#design-skills)
 - [Several machines](#several-machines)
 
 ---
@@ -102,11 +102,13 @@ The `## Seny` section:
 ## Seny
 - Seny docs: `docs`
 - Seny review: auto
+- Seny language: chat es · repo en
 - (a few lines on where the docs are, statuses, baseline and transitions)
 ```
 
 - **`Seny docs:`** tells every command where the documents are (`docs` or `.seny`). Keep the exact shape: the state script reads it.
 - **`Seny review:`** is the [review mode](#review-mode).
+- **`Seny language:`** is the pair of [languages](#languages).
 
 ---
 
@@ -114,14 +116,14 @@ The `## Seny` section:
 
 | Mode | What happens | Choose it when |
 |---|---|---|
-| `auto` (default) | `/seny:implement` launches the reviewer as soon as the checks pass, fixes blockers once, re-reviews, and stops for your "done" | Almost always: same quality, half the commands |
+| `auto` (default) | Each `/seny:implement` run ends with the reviewer, fixes blockers once, re-reviews, and stops for your "done" | Almost always: same quality, half the commands |
 | `manual` | `/seny:implement` stops at `review`; you run `/seny:review` | You want to look at the diff yourself before the reviewer does, or you review in batches |
 
 Three ways to set it, from the most permanent to the most temporary:
 
 1. **Per project:** `- Seny review: manual` in the `## Seny` section.
 2. **Per session:** tell Claude "don't review in this session".
-3. **Per run:** `/seny:implement S3 no-review`.
+3. **Per run:** `/seny:implement s3 no-review`.
 
 Either way, **only you** move a story to `done`.
 
@@ -129,7 +131,7 @@ Either way, **only you** move a story to `done`.
 
 ## Commits
 
-**When.** Seny never commits on its own initiative. Before every commit it shows a [summary](concepts.md#quick-answers-and-commit-summaries) and waits for your `[C]`, unless you told it to commit for the whole session. Commits happen when a story becomes `done` (one story, one commit, code and doc updates together), at the end of a fix, when a document is approved, and on spike branches if you keep the spike code. Never a push.
+**When.** Seny never commits on its own initiative. Before every commit it shows a [summary](concepts.md#quick-answers-and-commit-summaries) and waits for your `[C]`, unless you told it to commit for the whole session. Commits are yours: Seny proposes the message and makes the commit only on `[C]`. One commit per implement run, when its stories become `done` (code and doc updates together, a line per story in the body), one at the end of a fix, one when a document or a planning group is approved, and one on spike branches if you keep the spike code. Never a push.
 
 **Format.** One fixed rule, so messages don't drift:
 
@@ -137,41 +139,43 @@ Either way, **only you** move a story to `done`.
 2. Otherwise, Seny's format:
 
 ```
-<type>: <description> (<epic> <S#>)
+<type>: <description> (<epic> <stories>)
 ```
+
+`<stories>` is `S3` for one, `S1–S3` for a range, `S1, S3` for a list. A run with several stories takes the type of the highest row below, and its body has one line per story.
 
 | What is committed | Type |
 |---|---|
-| A story with new behaviour | `feature` |
-| A story of an evolution | `refactor` |
-| A story with only configuration or tooling | `chore` |
-| A story with only tests (characterization) | `test` |
+| A run with new behaviour | `feature` |
+| A run of an evolution | `refactor` |
+| A run with only configuration or tooling | `chore` |
+| A run with only tests (characterization) | `test` |
 | A fix | `fix` |
-| Seny documents (one, or a Rauxa batch) | `docs` |
+| Seny documents (one, or a planning group) | `docs` |
 | Spike code (on its branch, never merged) | `chore` |
 
-The description is English, imperative, lowercase, without a final period, at most 60 characters, and says what you gain, not how. Examples:
+The description is in the repo language (English by default), imperative, lowercase, without a final period, at most 60 characters, and says what you gain, not how. Examples:
 
 - `feature: show streak badge on habit card (streaks S3)`
 - `fix: count streaks in the family time zone`
 - `docs: approve architecture for marcuson.dev`
-- `docs: plan foundation (shape, stories)`
+- `docs: plan marcuson.dev (design, roadmap, foundation spec)`
+- `feature: hero section with call to action (hero S1–S3)`
 
 Your personal rules decide *when* Seny commits; the format comes from here. `[E]` in the commit summary changes one message when you need to.
 
 ---
 
-## Parallel work (Colla mode)
+## Languages
 
 ```markdown
-- Seny parallel: suggest · max 2
+- Seny language: chat es · repo en
 ```
 
-- `suggest` (default): when two or more roadmap epics are ready at once, Seny says so in the state and offers Colla mode when an epic closes and in `/seny:help`.
-- `off`: never suggests it (you can still run `/seny:plan colla`).
-- `max N`: how many epics it proposes to run at once. Each one is a Claude Code session and a set of checks running on your machine, and they all count against your usage limits: 2 is a good start.
+- **chat**: what Seny talks to you in: questions, menus, summaries, reports.
+- **repo**: what it writes in the repo: Seny documents, code comments, test names, commit messages.
 
-How it works: [concepts](concepts.md#working-in-parallel-colla-mode).
+`/seny:init` asks both, with your personal rules as the default. The words the tools read (`Status:`, `Size:`, `Implement:`, `Planning:`, story headings and statuses, section titles) stay in English whatever you choose, so the state snapshot works in every language. Without the line, Seny follows your personal rules, else English.
 
 ---
 
@@ -239,13 +243,13 @@ Nothing tracked changes, and nobody else sees a thing. The catch: the docs live 
 
 ---
 
-## Companion skills
+## Design skills
 
-Seny loads design skills when they're installed and the work calls for them (design system, epic design, UI stories). They're optional: without them Seny continues and tells you which one would help.
+Seny loads design skills when they're installed and the work calls for them (`design.md`, mockups, UI stories, UI reviews). They're optional: `/seny:init` lists the ones you have and the ones that would help your stack, each with its install command; without them Seny continues and says which one would help.
 
 | Skill | What it adds | Used for | Where to get it |
 |---|---|---|---|
-| `frontend-design` | Distinctive visual direction for web UI | Design system and epic design (web) | Anthropic's official plugins: `/plugin install frontend-design@claude-plugins-official` |
+| `frontend-design` | Distinctive visual direction for web UI | `design.md` and mockups (web) | Anthropic's official plugins: `/plugin install frontend-design@claude-plugins-official` |
 | `web-design-guidelines` | Accessibility and UX rules for web interfaces | Design, and the reviewer's UI checks | Vercel's [agent-skills](https://github.com/vercel-labs/agent-skills) collection |
 | `vercel-react-native-skills` | React Native and Expo patterns and performance rules | Design and UI stories on mobile | Vercel's [agent-skills](https://github.com/vercel-labs/agent-skills) collection |
 

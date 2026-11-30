@@ -6,26 +6,23 @@ Only the documents are here, not the app's code: they're what this example is ab
 
 ## Where it stands
 
-- `foundation` is **done**: the app runs, deploys, and recorded an all-green baseline.
-- `streaks` (size M) is **in progress**:
-  - S1 is `done`,
-  - S2 is in `review`: the reviewer asked for a change, it was fixed, and the second review approved it. It's waiting for the human to say "done",
-  - S3 is `in-progress`, interrupted half-way, with `Notes:` to resume from,
-  - S4 is `todo`.
-- Every document is `approved`: each one went through its own review before the next was written.
-- `family-sharing` is waiting on the roadmap.
+- Planning ran in **seny** mode (the complexity in `product.md` came out medium): product, architecture, design, roadmap and the foundation spec, each approved on its own.
+- `foundation` is **done**: built in two implement runs (S1–S3 as a whole, then S4), each with one review and one commit.
+- `streaks` (size M) is **in progress**, built story by story as its spec recommends:
+  - S1 is `done`: its first review asked for a change, the fix was approved,
+  - S2 is `in-progress`, interrupted half-way, with `Notes:` to resume from,
+  - S3 is `todo`.
+- `family-sharing` is waiting on the roadmap; its screen is already sketched in `design.md`.
 
 ## What to look at
 
 | File | Shows |
 |---|---|
 | [`CLAUDE.md`](CLAUDE.md) | Project rules with the `## Seny` section, and product rules the reviewer treats as blockers |
-| [`docs/project/product.md`](docs/project/product.md) | Product research: vision, users, MVP |
-| [`docs/project/architecture.md`](docs/project/architecture.md) | Stack, structure, data model, boundaries, key decisions, the design-system line |
-| [`docs/project/design-system.md`](docs/project/design-system.md) | Tokens, typography, base components |
-| [`docs/project/roadmap.md`](docs/project/roadmap.md) | Epics in order, with type, size and status |
+| [`docs/project/product.md`](docs/project/product.md) | Product research: vision, users, MVP, and the complexity that chose the planning mode |
+| [`docs/project/architecture.md`](docs/project/architecture.md) | Stack, structure, data model, boundaries, key decisions, the `Design:` line |
+| [`docs/project/design.md`](docs/project/design.md) | The one design document: tokens, components, navigation map, every screen, flows |
+| [`docs/project/roadmap.md`](docs/project/roadmap.md) | Epics in order, with type, size and dependencies |
 | [`docs/project/baseline.md`](docs/project/baseline.md) | The all-green baseline recorded by foundation |
-| [`docs/epics/foundation/plan.md`](docs/epics/foundation/plan.md) | A finished plan |
-| [`docs/epics/streaks/research.md`](docs/epics/streaks/research.md) | Epic research (size M) with spike findings |
-| [`docs/epics/streaks/plan.md`](docs/epics/streaks/plan.md) | Stories in every status: Approach, Verify, Notes and review records |
-| [`docs/epics/streaks/design.md`](docs/epics/streaks/design.md) | An epic design that builds on the design system |
+| [`docs/epics/foundation/spec.md`](docs/epics/foundation/spec.md) | A finished spec, implemented in two runs |
+| [`docs/epics/streaks/spec.md`](docs/epics/streaks/spec.md) | A spec in progress: Codebase, changes on top of the project docs, stories with Approach, Verify, Notes, review records and spike findings |

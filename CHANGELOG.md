@@ -2,6 +2,48 @@
 
 All notable changes to Seny. Versions follow [semver](https://semver.org/): while Seny is `0.x`, minor versions may change commands or document formats.
 
+## [1.0.0] — 2026-11-30
+
+Seny 1.0: more agile, same essence. Spec-driven, on a token diet, and you own the commits and the pull requests.
+
+### Added
+- **Planning modes** for a new app (`references/planning.md`): at the hand-over of `product.md` (or `codebase.md`), Seny measures the project's complexity (roles, platforms, data, risk, integrations, open decisions, open questions), writes it under `## Complexity`, and recommends **seny** (4 stops after the product), **balanced** (2) or **rauxa** (1). The choice is recorded as `Planning:` and `/seny:plan project` follows it; `/seny:plan project seny | balanced | rauxa` switches it.
+- **One design document**, `<docs>/project/design.md` (`templates/project/design.md`): system, navigation map, every screen (`screen-<name>`, with the epic that builds it, states and copy), flows and accessibility. Designed once for the whole MVP; optional HTML mockups in `<docs>/project/mockups/`. `/seny:plan design <what>` updates it.
+- **One spec per epic**, `<docs>/epics/<slug>/spec.md` (`templates/epic/spec.md`): goal, scope, a `Codebase` section (required on existing code), changes on top of the project docs (architecture, design, dependencies), decisions, open questions, stories, review records and spike findings, plus an `Implement:` recommendation (whole epic or story by story).
+- **Story size by signals**: 3–8 acceptance criteria, one or two related areas, 2–5 approach bullets. Smaller stories get a merge proposal, bigger ones a split proposal (`[M] [P] [K]`). No cap on stories per epic; an epic's size is planning depth.
+- **Implement scopes**: `/seny:implement` (asks `[E]` epic · `[N]` next · `[R]` range), `epic`, `next` (asks `[1]` only this · `[2]` this and the rest), `s3`, `s1,s3`, `s1-s3`.
+- **`seny:implementer` agent** (`agents/implementer.md`): builds one story with a clean context (characterization first, TDD, checks vs baseline), never edits the spec, never commits, and stops instead of guessing. The run orchestrates one agent per story and keeps only their reports.
+- **Languages**: `/seny:init` asks the chat language and the repo language, written as `- Seny language: chat es · repo en`. Tool-read words stay in English.
+- `/seny:init` checks the **design skills** you have and lists the missing ones that would help, with their install commands.
+- `references/close-run.md`: closing a run (stories done, epic finished, PR text, one commit, next step).
+
+### Changed
+- **One review, one summary and one commit per implement run**, whatever the number of stories. Commit suffix `(hero S1–S3)` or `(about S1, S3)`, a body line per story, the type of the highest row. Commits stay yours: Seny proposes, and commits only on `[C]`.
+- `/seny:research` is **project-level only** (`project [<idea> | refresh | codebase | architecture | design]`). An epic's research lives in its spec's `Codebase` section.
+- `/seny:plan <slug>` writes `spec.md` in one run, as deep as the size (S short, M full, L full after a deeper interview). No more two-pass plans or `shape approved`.
+- `/seny:evolve` writes its `spec.md` in two runs: options (`Status: options chosen`), then stories.
+- `/seny:spike` writes findings into the epic's `spec.md` (or `product.md` when project-wide).
+- `/seny:review` reviews a run and records `- Review <date> (<stories>): …` under its last story; `done` closes the run.
+- `/seny:help`: next steps by spec and design, planning mode in the "Where you are" block, implement scopes, summaries per run.
+- The state reads `spec.md` (and still `plan.md` in old epics), and `design.md` (and still `design-system.md`).
+- The roadmap's size table is planning depth (S/M/L), without story counts.
+- README, guides and the example project rewritten for 1.0.
+
+### Removed
+- **Colla mode** (`/seny:plan colla`, `references/colla.md`, `Seny parallel:`, the `Parallel:` line and worktree listing in the state). Parallel work may come back later, in a different form.
+- **Rauxa mode as an option per document** (`all`, `references/rauxa.md`): replaced by the rauxa planning mode.
+- Epic `research.md`, `plan.md` and `design.md`; project `design-system.md`; `references/close-story.md` (now `close-run.md`).
+
+### Migrating from 0.x
+In a project already using Seny, ask Claude Code to:
+1. Rename each `<docs>/epics/<slug>/plan.md` to `spec.md`. Fold its `research.md` into it (the code findings into `## Codebase`, spike findings into `## Spike findings`), and its `design.md` into the project `design.md` as `screen-<name>` sections, linked from the stories with `Design: ../../project/design.md#screen-<name>`. Rename `## Key decisions` to `## Decisions` and `## Architecture changes` to `## Changes on top of the project docs`. Add `Implement: <epic | story by story> — <why>` under `Branch:`.
+2. Rename `<docs>/project/design-system.md` to `design.md`, add a `## Navigation map` and a `## Screens` section, and change `Design system:` to `Design:` in `architecture.md`.
+3. Add `## Complexity` and `Planning: <mode> (chosen <date>)` to `product.md` (or record it once planning is done: it's only read while planning).
+4. In the project rules: remove `- Seny parallel: …`, add `- Seny language: chat <code> · repo <code>`, and refresh the `## Seny` lines from `templates/CLAUDE.project.md`.
+5. Remove the worktrees left by Colla mode once their epics are merged (`git worktree remove …`).
+
+The state keeps reading `plan.md` and `design-system.md`, so nothing breaks if you migrate later.
+
 ## [0.8.0] — 2026-11-26
 
 Commits that look the same every time, and epics that move in parallel.

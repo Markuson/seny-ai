@@ -1,8 +1,8 @@
 {
   "name": "seny",
   "displayName": "Seny",
-  "description": "Seny-driven development: research, plan, implement and review with the right amount of process for each change. Agile stories, TDD where it matters, an independent reviewer and a human gate.",
-  "version": "0.8.0",
+  "description": "Seny-driven development: research, plan, implement and review with the right amount of process for each change. One spec per epic, planning as deep as the project needs, whole epics built in one run by fresh agents, an independent reviewer and a human gate.",
+  "version": "1.0.0",
   "author": {
     "name": "Marc"
   },

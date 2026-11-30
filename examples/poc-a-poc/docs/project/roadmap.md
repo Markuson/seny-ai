@@ -12,7 +12,7 @@ Status: approved (2026-10-22)
 
 ### streaks
 - Never compare members: one streak per habit and member, no ranking (`product.md`, Core needs 2).
-- Reminders: local or push was open; settled by a spike (`epics/streaks/research.md`).
+- Reminders: local or push was open; settled by a spike (`epics/streaks/spec.md`).
 
 ### family-sharing
 - Kids under 13 are profiles without accounts (`architecture.md`, Key decisions).

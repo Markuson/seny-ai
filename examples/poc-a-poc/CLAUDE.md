@@ -31,11 +31,11 @@ Poc a poc: a habit tracker for families. Parents and kids track small daily habi
 ## Seny
 - Seny docs: `docs`
 - Seny review: auto
-- Seny parallel: suggest · max 2
-- `<docs>/project/` is app-wide: `product.md`, `codebase.md`, `baseline.md`, `architecture.md`, `design-system.md`, `roadmap.md`. Read `architecture.md` before changing structure, state or boundaries, and `design-system.md` before UI work.
-- `<docs>/epics/<slug>/` is one epic (a roadmap row: one branch, one PR): `plan.md`, plus `research.md` and `design.md` when its size or UI needs them. The plan is the source of truth; if reality contradicts it, stop and propose a change.
-- Documents are `draft` until I approve them; nothing builds on a draft. One document per run, `/clear` between them.
-- Story statuses: `todo` → `in-progress` → `review` → `done`. Only I move a story to `done`. One story = one commit = one session.
+- Seny language: chat en · repo en
+- `<docs>/project/` is app-wide: `product.md`, `codebase.md`, `baseline.md`, `architecture.md`, `design.md` (the one design document: system and screens), `roadmap.md`. `inputs/` holds reference material: read a file there only when a document points to it. Read `architecture.md` before changing structure, state or boundaries, and `design.md` before UI work.
+- `<docs>/epics/<slug>/spec.md` is one epic (a roadmap row: one branch, one PR): its stories and what it adds to the project docs. The spec is the source of truth; if reality contradicts it, stop and propose a change.
+- Documents are `draft` until I approve them; nothing builds on a draft. `/clear` between runs.
+- Story statuses: `todo` → `in-progress` → `review` → `done`. Only I move stories to `done`. One `/seny:implement` run (one, several or all stories) = one review = one commit, made by me or after my yes.
 - Only new check failures block: `baseline.md` lists the old ones. Untested code gets characterization tests before it changes.
 - Areas **In transition** in `architecture.md`: new code uses the target pattern, never the old one.
 - App-wide doc changes only after my yes. Not sure what's next: `/seny:help`.

@@ -42,4 +42,14 @@ A calm habit tracker a whole family uses together. Small daily habits ("read 10 
 - (assumption) One family per person is enough for the MVP.
 
 ## Open questions
-- ~~Can reminders be scheduled locally, without a server?~~ Answered by a spike, see `epics/streaks/research.md`.
+- ~~Can reminders be scheduled locally, without a server?~~ Answered by a spike, see `epics/streaks/spec.md`.
+
+## Complexity
+- Roles: two (parent, kid), with parent-managed kid profiles.
+- Platforms: one mobile app (iOS and Android) and a small API.
+- Data: families, habits, check-ins; personal data of minors.
+- Risk: minors' data, offline check-ins, time zones.
+- Integrations: none in the MVP.
+- Open hard decisions: reminders local or push (left for a spike).
+- Level: medium
+Planning: seny (chosen 2026-10-20)

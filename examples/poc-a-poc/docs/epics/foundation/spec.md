@@ -3,7 +3,7 @@
 Status: approved (2026-10-23)
 Size: M
 Branch: `feature/foundation`
-Research: `../../project/product.md`
+Implement: epic — scaffolding and configuration, nothing risky
 
 ## Goal
 A running, deployed, boringly solid base for the app and the API, with nothing product-specific: the pinya of the human tower.
@@ -12,7 +12,7 @@ A running, deployed, boringly solid base for the app and the API, with nothing p
 - In: monorepo, strict TypeScript, checks wired, theme from the design system, base navigation, CI, placeholder deploys — everything later epics stand on.
 - Out: auth flows and real data — they belong to the epics that need them.
 
-## Key decisions
+## Decisions
 - One monorepo with `packages/shared` — domain rules written once (rejected: two repos with copied types)
 
 ## Stories
@@ -27,7 +27,6 @@ A running, deployed, boringly solid base for the app and the API, with nothing p
 - Tests: `none` — scaffolding
 - Verify: auto — `pnpm typecheck` · manual — the app opens on the iOS simulator and an Android device
 - Depends on: —
-- Review 2026-10-24: APPROVED
 
 #### S2 · Checks and CI — `done`
 - Acceptance criteria:
@@ -39,20 +38,19 @@ A running, deployed, boringly solid base for the app and the API, with nothing p
 - Tests: `after` — one smoke test per package
 - Verify: auto — the three commands pass locally and in CI · manual — a failing test fails the CI run
 - Depends on: S1
-- Review 2026-10-25: APPROVED
 
 #### S3 · Theme and base components — `done`
 - Acceptance criteria:
-  - [x] The design-system tokens are in the NativeWind theme, light and dark
+  - [x] The design tokens are in the NativeWind theme, light and dark
   - [x] Button, HabitCard, Avatar and EmptyState exist with every listed state
 - Approach:
-  - Tokens in `apps/mobile/tailwind.config.ts`; components in `components/ui/` following `design-system.md`
+  - Tokens in `apps/mobile/tailwind.config.ts`; components in `components/ui/` following `design.md`
 - Files: apps/mobile/tailwind.config.ts, apps/mobile/components/ui/*
 - Tests: `after` — states rendered and accessible by role
 - Verify: auto — component tests · manual — light and dark on both platforms, dynamic type at 200%
-- Design: `../../project/design-system.md#base-components`
+- Design: `../../project/design.md#base-components`
 - Depends on: S1
-- Review 2026-10-28: APPROVED
+- Review 2026-10-28 (S1–S3): APPROVED
 
 #### S4 · Deploy and baseline — `done`
 - Acceptance criteria:
@@ -65,4 +63,4 @@ A running, deployed, boringly solid base for the app and the API, with nothing p
 - Tests: `none` — deployment
 - Verify: auto — `curl https://poc-a-poc-api.fly.dev/health` · manual — install the EAS build on a phone
 - Depends on: S2, S3
-- Review 2026-10-30: APPROVED
+- Review 2026-10-30 (S4): APPROVED

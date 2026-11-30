@@ -20,7 +20,7 @@ My personal rules decide *when* to commit, not the format.
 ```
 - **Suffix**: the epic and the stories of the run: `(streaks S3)`, `(hero S1–S3)` for a range, `(about S1, S3)` otherwise; `(<slug>)` for a light spec; nothing for fixes, documents and spikes.
 - **Description**: for several stories, the outcome they add up to (`hero section with CTAs and social links`).
-- **Description**: English, imperative, lowercase start, no final period, at most 60 characters. What the user or the project gains, not how: `show streak badge on habit card`, not `add StreakBadge component and slot`.
+- **Description**: in the repo language of `Seny language:` (English without that line), imperative, lowercase start, no final period, at most 60 characters. What the user or the project gains, not how: `show streak badge on habit card`, not `add StreakBadge component and slot`.
 - **Body**: one line per story when the run built more than one (`- S2 Download CV and View projects buttons, with analytics events`); for one story, optional, up to 5 lines of key changes. Never a copy of the spec.
 - Trailers (co-author lines and similar) as Claude Code or the user's settings add them.
 

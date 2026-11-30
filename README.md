@@ -30,59 +30,66 @@ Seny-driven development is the grandmother in the room. Understand first. Decide
 
 ## What Seny tries to be
 
-- **Spec-driven, not spec-obsessed.** Research and plans live in short Markdown files you can read in two minutes, not in a cathedral of documents nobody opens twice.
-- **Proportional.** A typo doesn't need a research phase. A new payments flow does. Seny picks the smallest process that is still safe.
-- **Good for new and old code.** Greenfield gets an architecture, a design system, a roadmap and a solid foundation. Brownfield gets mapped first, *as it is*, so you can add features and improve it without breaking it.
+- **Spec-driven, not spec-obsessed.** Each epic is one `spec.md` you can read in a few minutes: what it does, what it decides, and its stories. Not a cathedral of documents nobody opens twice.
+- **Proportional.** A typo doesn't need a spec. A new payments flow does. Seny measures how complex the work is and picks the smallest process that is still safe.
+- **Good for new and old code.** Greenfield gets an architecture, one design document, a roadmap and a solid foundation. Brownfield gets mapped first, *as it is*, so you can add features and improve it without breaking it.
 - **Cheap on tokens.** See [The token diet](#the-token-diet). Your wallet will send a thank-you card.
-- **Human in charge.** Claude researches, plans, codes and reviews. You decide. Nothing is ever pushed (a hook makes sure of it), and only you can say "done".
+- **Human in charge.** Claude researches, plans, codes and reviews. You decide, and you own the commits and the pull requests. Nothing is ever pushed (a hook makes sure of it), and only you can say "done".
 
 ---
 
 ## The cycle
 
 ```
- research ──▶ plan ──▶ implement ──▶ review ──▶ you say "done" ✅
-     │          ▲          ▲            │
-     ▼          │          └─ "nope" ───┘
+ research ──▶ plan ──▶ implement ──▶ review ──▶ you say "done" ✅ ──▶ you commit
+  (project)   (spec)   (1…n stories)     │
+     │          ▲          ▲             │
+     ▼          │          └─ "nope" ────┘
    spike ───────┘   (only when a question needs code to answer)
 ```
 
-1. **Research** understands the problem and the code. It never proposes solutions.
-2. **Plan** decides and slices the work into small stories, each with acceptance criteria, an `Approach` (how to build it) and a `Verify` line (how to prove it works).
-3. **Implement** builds one story: characterization tests first if the code is untested, red-green-refactor where there's logic, then the project's checks against the baseline.
-4. **Review** is done by a separate reviewer agent that never saw the conversation. By default `/seny:implement` calls it on its own and fixes the blockers once.
-5. **You** check it by hand and say "done". Seny shows a summary of what changed, what the review found and what you should look at, commits with a message in one fixed format (`feature: show streak badge on habit card (streaks S3)`) if you say so, and moves on. Lost the summary? `/seny:help summary` brings it back.
+1. **Research** understands the product or the existing code, for the whole project. It never proposes solutions.
+2. **Plan** decides. For the project: architecture, design, roadmap. For each epic: one `spec.md` with its decisions and its stories, each with acceptance criteria, an `Approach` (how to build it) and a `Verify` line (how to prove it works).
+3. **Implement** builds one story, several, or the whole epic in one run. Each story is built by a fresh `seny:implementer` agent with a clean context: characterization tests first if the code is untested, red-green-refactor where there's logic, then the project's checks against the baseline.
+4. **Review** is done once for the whole run, by a separate reviewer agent that never saw the conversation. By default `/seny:implement` calls it on its own and fixes the blockers once.
+5. **You** check it by hand and say "done". Seny shows one summary of the run (per story: what changed, what the review found, what you should look at) and proposes **one commit** with a detailed message (`feature: hero section with call to action (hero S1–S3)`). You make it, or tell Seny to. Lost the summary? `/seny:help summary` brings it back.
 
-**One document at a time.** Research and plan never dump five documents on you at once. Each run interviews you (rounds of questions, each with a recommended answer), writes **one** document, and stops for your review. You ask for changes or approve it; Seny proposes a commit and tells you the next command. Nothing builds on a draft. The documents carry the state, not the chat, so you `/clear` between them, go have a coffee (or a *cafè amb llet*), and come back days later without losing the plot.
+**Planning at the pace you need.** A new app's planning makes as many stops as its complexity deserves. Seny measures it from the product research (roles, platforms, data, risk, integrations, open decisions) and recommends a mode; you choose:
+
+| Mode | Stops after `product.md` | For |
+|---|---|---|
+| **Seny** | 4: architecture · design · roadmap · foundation spec | High complexity: each document interviewed and approved on its own |
+| **Balanced** | 2: architecture · then design + roadmap + foundation spec | Medium: the hard decisions alone, the rest together |
+| **Rauxa** | 1: everything together | Low: one interview, one review, one commit |
+
+Every stop is a document (or a group) you review and approve. Nothing builds on a draft. The documents carry the state, not the chat, so you `/clear` between runs, go have a coffee (or a *cafè amb llet*), and come back days later without losing the plot.
 
 ### Project, epics and stories
 
 Three levels, the agile way, and nothing in between:
 
 ```
-Project   product · architecture · design system · roadmap
- └── Epic    one roadmap row = one folder = one branch = one pull request
-      └── Story   one commit = one implement session
+Project   product · architecture · design · roadmap
+ └── Epic    one roadmap row = one spec.md = one branch = one pull request
+      └── Story   a complete outcome; built in an implement run with others, or alone
 ```
 
-Every epic on the roadmap has a **size**, and the size decides how much planning it gets:
+Every epic on the roadmap has a **size**, and the size decides how deep its spec goes. It's planning depth, not a story count: a big epic can have as many stories as it needs.
 
-| Size | Stories | Planning |
-|---|---|---|
-| **S** | 1–3 | `/seny:plan <slug>`: one document, one quick round of questions |
-| **M** | 4–8 | `/seny:research <slug>` → `/seny:plan <slug>` |
-| **L** | 9+ | research, then the plan in two passes (shape first, stories after). Or, more seny: split it. |
+| Size | Spec |
+|---|---|
+| **S** | Short: goal, scope, a few stories. One quick round of questions. |
+| **M** | Full: the code it touches, decisions with alternatives, stories with their approach. |
+| **L** | Full, after a deeper interview. Or, more seny: split it. |
 
-In a hurry and already sure? **Rauxa mode** (`[R]`, or `all`) writes a whole plan, epic or project in one run, with one interview and one review, and still asks every hard-to-reverse decision.
+**Stories are real chunks of work**, not chores. Seny measures each one with simple signals: 3 to 8 acceptance criteria, one or two related areas of the code, 2 to 5 approach bullets. Smaller than that, it proposes merging; bigger, splitting. You decide.
 
-Several epics ready at once? **Colla mode** (`/seny:plan colla`, or `[P]` when Seny offers it) opens each one on its own branch, worktree and Claude Code session, so they move in parallel without stepping on each other.
-
-Starting a whole new app gets the deepest planning of all: product, architecture, design system, roadmap and the foundation plan, each interviewed, written and approved on its own.
+Each spec ends with a recommendation: implement the whole epic in one run, or story by story (when a story is risky enough to deserve a stop of its own).
 
 ### A story's life
 
 ```
-todo ──▶ in-progress ──▶ review ──▶ done ──▶ commit
+todo ──▶ in-progress ──▶ review ──▶ done ──▶ (one commit per run)
               ▲             │
               └─ changes ───┘
 ```
@@ -92,9 +99,7 @@ todo ──▶ in-progress ──▶ review ──▶ done ──▶ commit
 | `todo` | `/seny:plan` | Planned, not started |
 | `in-progress` | `/seny:implement`, or a review asking for changes | Being built or fixed |
 | `review` | `/seny:implement` when the checks pass | Built and checked, waiting for the reviewer and for you |
-| `done` | **Only you** (through `/seny:review` or the review step of `/seny:implement`) | Approved and checked by hand |
-
-Stories are small: one commit, a handful of files, works end to end. If a story needs a second coffee to review, it's two stories.
+| `done` | **Only you** (through `/seny:review` or the hand-over of `/seny:implement`) | Approved and checked by hand |
 
 ---
 
@@ -107,8 +112,8 @@ Seny's whole personality is *"how much is enough"*, so it has a command for exac
 | 🟢 **Direct** | A typo, a config value. Not a bug. | Nothing. Just ask Claude. Seny approves. |
 | 🔧 **Fix** | A bug outside any plan | `/seny:fix` |
 | 🧪 **Spike** | "Can this library / device / API even do X?" | `/seny:spike` → then the right track |
-| 🪶 **Light** | One clear change outside the roadmap, 1–3 stories | `/seny:plan light` → implement |
-| 🧱 **Epic** | A capability on the roadmap: several stories, open questions, new UI, or risk | S: `/seny:plan` · M/L: `/seny:research` → `/seny:plan` · then implement |
+| 🪶 **Light** | One clear change outside the roadmap, a story or two | `/seny:plan light` → implement |
+| 🧱 **Epic** | A capability on the roadmap: several stories, open questions, new UI, or risk | `/seny:plan <slug>` → `/seny:implement` |
 | 🌱 **Evolve** | Change *how* the app is built, not *what* it does | `/seny:evolve` → implement |
 | 🏗️ **Project** | A new app, or adopting Seny in an old one | `/seny:init` → research project → plan project |
 
@@ -120,22 +125,21 @@ Some things always bump you up to at least an **Epic** of size M: data model cha
 
 | Command | What it does |
 |---|---|
-| `/seny:init` | Sets Seny up in a project. Detects your stack, commands and repo conventions. Overwrites nothing. Ever. |
-| `/seny:research project <idea>` | New app: a real interview about vision, users, MVP and constraints → `product.md`. |
-| `/seny:research project` | Existing app: maps the codebase (and records which checks **already** fail, the baseline), then the architecture, then the design system, one document per run. |
+| `/seny:init` | Sets Seny up in a project. Detects your stack, commands and repo conventions, asks the languages (chat and repo) and checks the design skills. Overwrites nothing. Ever. |
+| `/seny:research project <idea>` | New app: a real interview about vision, users, MVP and constraints → `product.md`, with its complexity measured and a planning mode recommended. |
+| `/seny:research project` | Existing app: maps the codebase (and records which checks **already** fail, the baseline), then the architecture, then the design, as they are. |
 | `/seny:research project refresh` | "Do the docs still match the code?" Honest answers only. |
-| `/seny:research <epic>` | Understands one epic (sizes M and L) against the code and the project docs. |
-| `/seny:spike <question>` | Answers one technical question with throwaway code on a `spike/` branch, and writes the findings into the epic's research. The only place where code is allowed to be ugly. |
-| `/seny:plan project` | New app: architecture, design system, a roadmap of sized epics, and the `foundation` plan, one document per run. Existing app: a roadmap. |
-| `/seny:plan <slug> [design]` | The epic's plan, as deep as its size: small stories, each with an `Approach` and a `Verify` line. Plus a design doc when there's UI. |
-| `/seny:plan <slug> <change>` | Changes a plan without rewriting history: stories already started stay as they are. |
-| `/seny:plan light <change>` | A tiny plan for a tiny change. |
-| `/seny:plan colla [<epics>]` | Colla mode: starts several ready epics in parallel, each on its own branch, worktree and session. |
-| `/seny:implement <id> \| next [no-review]` | One story: builds it, checks it against the baseline, gets it reviewed (one round of fixes if needed), and stops for your "done". |
-| `/seny:review [id] [done]` | Reviews again (after manual changes, or in manual mode), or closes an approved story. |
+| `/seny:spike <question>` | Answers one technical question with throwaway code on a `spike/` branch, and writes the findings into the epic's spec. The only place where code is allowed to be ugly. |
+| `/seny:plan project` | New app: architecture, design, a roadmap of sized epics and the `foundation` spec, in the stops of its planning mode. Existing app: a roadmap. |
+| `/seny:plan <slug>` | The epic's `spec.md`, as deep as its size: decisions, and stories with an `Approach` and a `Verify` line. |
+| `/seny:plan <slug> <change>` | Changes a spec without rewriting history: stories already started stay as they are. |
+| `/seny:plan light <change>` | A tiny spec for a tiny change. |
+| `/seny:plan design <what>` | Adds or changes screens in `design.md`. |
+| `/seny:implement [<slug>] [epic \| next \| s1 \| s1,s3 \| s1-s3] [no-review]` | Builds the stories you choose (no argument: it asks), each by a fresh implementer agent, then one review (one round of fixes if needed), one summary, one proposed commit. |
+| `/seny:review [<slug>] [<ids>] [done]` | Reviews again (after manual changes, or in manual mode), or closes an approved run. |
 | `/seny:fix <bug>` | Failing test first, root cause, minimal fix, review. No duct tape. |
 | `/seny:evolve <change>` | Improves the architecture of living code, step by step, without breaking it. |
-| `/seny:help [what I want \| summary \| a question]` | Where we are, what was done last, what's next and what it can help with now, as numbered quick answers. Also rebuilds the summary of any story or document, sizes new work, and explains the method. |
+| `/seny:help [what I want \| summary \| a question]` | Where we are, what was done last, what's next and what it can help with now, as numbered quick answers. Also rebuilds the summary of any run or document, sizes new work, and explains the method. |
 
 Every command, with what it reads, writes, asks and stops on: [guide/commands.md](guide/commands.md).
 
@@ -164,16 +168,15 @@ Recommended once, for every project: your personal rules in `~/.claude/CLAUDE.md
 
 ```
 /seny:init
-/seny:research project a habit tracker for families, iOS and Android   # product.md
-/seny:plan project        # architecture.md
-/seny:plan project        # design-system.md
+/seny:research project a habit tracker for families, iOS and Android   # product.md + complexity
+/seny:plan project        # seny mode: architecture.md
+/seny:plan project        # design.md: system, navigation, every screen
 /seny:plan project        # roadmap.md, every epic sized
-/seny:plan project        # foundation plan: its shape
-/seny:plan project        # foundation plan: its stories
-/seny:implement next      # builds, checks and gets reviewed; you say "done"
+/seny:plan project        # epics/foundation/spec.md
+/seny:implement epic      # builds the whole foundation, one review, one commit
 ```
 
-Each line is one run: questions, a draft, your review, your approval, a commit, a `/clear`. `/seny:plan project` always knows which document comes next.
+Each line is one run: questions, a draft, your review, your approval, a commit, a `/clear`. In balanced mode the middle three collapse into one run; in rauxa mode, all four. `/seny:plan project` always knows what comes next.
 
 `foundation` is always the first epic: a running, deployed, boringly solid base with nothing product-specific. Like the *pinya* of a human tower: nobody photographs it, but nothing stands without it.
 
@@ -183,12 +186,14 @@ Each line is one run: questions, a draft, your review, your approval, a commit, 
 /seny:init                # docs in the repo, or private in .seny/
 /seny:research project    # map the code, record the baseline
 /seny:help add offline mode to the shopping list
+/seny:plan offline-list      # its spec, with a Codebase section
+/seny:implement             # whole epic, next story, or a range
 /seny:evolve migrate the app from JavaScript to TypeScript
 ```
 
 Three things make old code survivable:
 
-- **The baseline.** Seny records which checks already fail before you touch anything. From then on, only **new** failures block you. You're responsible for what you break, not for what 2019-you broke. When other people's work comes in (a pull, a merge, a rebase), Seny notices and records a fresh baseline before your next story, so you never get blamed for a teammate's red test either.
+- **The baseline.** Seny records which checks already fail before you touch anything. From then on, only **new** failures block you. You're responsible for what you break, not for what 2019-you broke. When other people's work comes in (a pull, a merge, a rebase), Seny notices and records a fresh baseline before your next run, so you never get blamed for a teammate's red test either.
 - **Characterization tests.** Before changing code that has no tests, Seny pins down what it does today. Then it changes it. If the behaviour moves, you'll know.
 - **Evolutions, not rewrites.** `/seny:evolve` migrates architecture in small, working steps (strangler fig, expand-contract, adapters, feature flags, folder by folder). While an area is *in transition*, new code must use the new pattern, and the reviewer enforces it. Big-bang rewrites are pure rauxa. Seny says no.
 
@@ -201,18 +206,16 @@ Working in a client repo where you can't add files? `/seny:init` can keep everyt
 ```
 docs/                      # or .seny/ in private mode
   project/                 # the whole app: lives as long as the app
-    product.md             # new app: vision, users, MVP
+    product.md             # new app: vision, users, MVP, complexity and planning mode
     codebase.md            # existing code: conventions, coverage, debt, fragile areas
     baseline.md            # which checks already failed, and at which commit
     architecture.md        # stack, structure, data, decisions, transitions
-    design-system.md       # tokens, typography, base components
-    roadmap.md             # epics and evolutions, in order, each with a size and a few notes (status comes from each plan)
+    design.md              # the one design document: tokens, components, navigation, every screen, flows
+    mockups/               # optional HTML mockups, one per screen
+    roadmap.md             # epics and evolutions, in order, each with a size and a few notes (status comes from each spec)
     inputs/                # reference material: read only when a document points to it
   epics/<slug>/            # one epic (or evolution): builds on project/, never repeats it
-    research.md            # sizes M and L; plus spike findings, if any
-    plan.md                # a flat list of stories with statuses
-    baseline.md            # only when the epic records its own (parallel epics)
-    design.md              # only when there's UI
+    spec.md                # goal, scope, codebase, decisions, stories with statuses, spike findings
 ```
 
 Want to see them filled in? [examples/poc-a-poc](examples/poc-a-poc/) is a small app halfway through its second epic.
@@ -234,17 +237,17 @@ Some promises are too important to leave to good intentions, so Seny ships a sma
 
 Spec-driven methods can get *hungry*. Seny is on a diet:
 
-- **Proportional tracks and sizes.** Most changes never touch research. Size-S epics get one short document. Bugs go straight to `/seny:fix`. Typos go nowhere at all.
-- **Short documents, without a straitjacket.** Research is one page. Plans are flat lists of small stories that point to `architecture.md` instead of repeating it. Raw material lives in `inputs/` and is read only on demand. Small epics read their roadmap notes, not the whole product document.
-- **Plans that remember the how.** Every story carries its `Approach`, so implementing it in a fresh session doesn't mean exploring the code all over again.
-- **Loaded on demand.** Skills and templates enter the context only when you call them, one template per document. The design template sleeps until you design something.
+- **Proportional tracks and planning modes.** Bugs go straight to `/seny:fix`, typos go nowhere at all, and a simple app plans in one run instead of four.
+- **One document per epic.** A spec holds the code it touches, the decisions and the stories, and points to `architecture.md` and `design.md` instead of repeating them. Raw material lives in `inputs/` and is read only on demand.
+- **Specs that remember the how.** Every story carries its `Approach`, so building it in a fresh context doesn't mean exploring the code all over again.
+- **A clean context per story.** In a run, each story is built by its own implementer agent, which reads only what that story needs. The main conversation stays small however many stories you build.
+- **One review, one summary, one commit per run.** Not a ceremony per tiny story.
+- **Loaded on demand.** Skills and templates enter the context only when you call them, one template per document.
 - **Your stack only when it matters.** Your stack choices live in `~/.claude/seny/stack.md`, read only when a new app is planned, not in every session.
 - **No persona theatre.** No simulated meeting between a PM, an architect and a scrum master agreeing with each other. One model, one job per phase.
-- **One document per run, then `/clear`.** Each run starts light and reads only the approved documents it builds on, instead of dragging a whole planning conversation along.
 - **Docs instead of chat history.** State lives in files, so `/clear` is free and long sessions don't drag a novel of context around.
 - **State that stays small.** Every command starts with a snapshot of the project, and finished work collapses into one line. Epic number 40 costs the same as epic number 2.
 - **Explore subagents for big sweeps.** They read the haystack and return only the needle.
-- **Read only what the story needs.** Not the whole repo "just in case".
 
 Where Seny *does* spend tokens on purpose is planning a new app: product and architecture get a proper interview. That's the one place where an hour of questions saves days of rework.
 
@@ -254,12 +257,12 @@ Where Seny *does* spend tokens on purpose is planning a new app: product and arc
 
 1. **Describe before you prescribe.** Research never proposes solutions. Brownfield research describes the code as it is, warts included.
 2. **Decide before you build.** Architecture comes before stories, and anything hard to reverse is always asked.
-3. **Small vertical slices.** Every story is one commit and works end to end.
+3. **Vertical slices.** Every story is a complete outcome that works end to end; every run is one commit.
 4. **Tests where they carry weight.** TDD for logic, tests after for UI, none for config. Untested legacy code gets characterization tests first.
 5. **Only new failures block.** The baseline knows what was already broken.
 6. **Evolve, don't rewrite.**
 7. **Fresh eyes.** The reviewer is a separate agent that never saw the conversation, and a hook keeps it read-only. It can't be charmed, and it can't "just fix it quickly".
-8. **The human closes the loop.** Only you move a story to `done`. Nothing is ever pushed, and a hook enforces it.
+8. **The human closes the loop.** Only you move a story to `done`, and you own the commits and pull requests. Nothing is ever pushed, and a hook enforces it.
 
 ---
 
@@ -267,14 +270,14 @@ Where Seny *does* spend tokens on purpose is planning a new app: product and arc
 
 | | 🧘 Seny | 🏛️ Big agentic frameworks | 🎲 Vibe coding |
 |---|---|---|---|
-| Process | Proportional to the change, one reviewed document at a time | Can scale to full planning suites | "We'll see" |
-| Size | 9 skills, 1 agent, 1 hook | Many modules, agents and roles | One prompt and a prayer |
+| Process | Proportional to the change and to the project's complexity | Can scale to full planning suites | "We'll see" |
+| Size | 9 skills, 2 agents, 1 hook | Many modules, agents and roles | One prompt and a prayer |
 | Tokens | On a diet | Hungry | Unpredictable |
 | Old codebases | Baseline, characterization tests, evolutions | Varies | 🔥 |
 | Review | Independent agent + you | Built in | You, at 2 a.m., in production |
 | Best for | Solo devs and small teams shipping web and mobile apps | Large initiatives and teams wanting a shared standard | Weekend experiments |
 
-Seny is deliberately small. If you need autonomous multi-story runs or formal requirements for a big team, a bigger framework will serve you better, and that's fine. Seny would be the first to tell you. They also get along: any brief, PRD or brainstorming file can be the input of `/seny:research`.
+Seny is deliberately small. If you need autonomous agents working for hours or formal requirements for a big team, a bigger framework will serve you better, and that's fine. Seny would be the first to tell you. They also get along: any brief, PRD or brainstorming file can be the input of `/seny:research project`.
 
 ---
 
@@ -282,9 +285,9 @@ Seny is deliberately small. If you need autonomous multi-story runs or formal re
 
 | Guide | Read it when |
 |---|---|
-| [Concepts](guide/concepts.md) | You want to understand how Seny thinks: tracks, documents, stories, baseline, reviews, spikes, evolutions |
+| [Concepts](guide/concepts.md) | You want to understand how Seny thinks: tracks, planning modes, specs, stories, implement runs, baseline, reviews, spikes, evolutions |
 | [Commands](guide/commands.md) | You want to know exactly what a command reads, writes, asks and leaves behind |
-| [Configuration](guide/configuration.md) | You're setting Seny up: personal rules, stack, permissions, review mode, private mode, companion skills |
+| [Configuration](guide/configuration.md) | You're setting Seny up: personal rules, stack, languages, permissions, review mode, private mode, design skills |
 | [FAQ and troubleshooting](guide/faq.md) | Something surprised you, or you're about to ask "can I…?" |
 | [Example project](examples/poc-a-poc/) | You learn best by looking at real documents |
 | [Changelog](CHANGELOG.md) | You want to know what changed |
@@ -300,7 +303,7 @@ Close, but no. *Sen* + the *ny* of *canyon*. Your Catalan friends will be impres
 The method is stack-agnostic: commands come from your project rules, conventions from your `CLAUDE.md` files. The author's own defaults (TypeScript, pnpm, React Native + Expo, Astro, Next.js, Tailwind/NativeWind, TanStack Query + Zustand, Hono + Drizzle + Better Auth, Vitest, Playwright, Maestro) live in [`templates/stack.example.md`](templates/stack.example.md). Steal what you like.
 
 **Will Seny push to my repo?**
-Never. Seny commits only if you said so, asks if you didn't, and a hook blocks `git push` outright, so this isn't a promise, it's a rule. Grandmother rules.
+Never. Seny proposes the commit and you make it (or tell Seny to), and a hook blocks `git push` outright, so this isn't a promise, it's a rule. Grandmother rules.
 
 **Can I skip the process when I'm in a hurry?**
 Yes: that's the Direct track. Seny isn't against speed. It's against regret.
@@ -325,4 +328,4 @@ Industrial electronics by training, TypeScript by choice, Catalan by default.
 
 MIT © Marc. Use it, fork it, improve it. With seny.
 
-<sub>Made in Sant Feliu de Codines, Catalonia, where the human towers are tall and the commits are small.</sub>
+<sub>Made in Sant Feliu de Codines, Catalonia, where the human towers are tall and the commits are meaningful.</sub>

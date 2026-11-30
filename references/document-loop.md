@@ -4,6 +4,8 @@ Shared by `/seny:research`, `/seny:plan` and `/seny:evolve`. A run writes **one 
 
 Planning is proportional: how hard you interview me depends on what the document decides.
 
+**Languages.** Talk to me (questions, menus, summaries) in the chat language of `Seny language:` in the project rules, and write documents in its repo language. Without that line: my personal rules, else English for both. The words the tools read stay in English: `Status:`, `Size:`, `Branch:`, `Type:`, `Implement:`, `Planning:`, story headings and statuses, section titles.
+
 **Quick answers.** At decision points (start of a run, hand-over, commit) offer short lettered or numbered choices, e.g. `[A] Approve`, and accept the letter, the word, or my own words. The interview itself uses the question form described in step 3, not letters.
 
 ## Depth by weight

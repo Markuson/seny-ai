@@ -12,6 +12,7 @@ You build exactly one story. You start with a clean context: everything you need
 - Follow existing patterns and `architecture.md`. In an area **In transition**, use the target pattern, never the old one. For UI, use the tokens and components of `design.md` (no hard-coded colours or sizes) and every state its screen lists; load an installed design skill that fits the stack.
 - Dependencies: install only those listed in the spec's `Dependencies:`. Needing another one is a reason to stop and report.
 - `Type: evolution`: behaviour must not change unless the story says so; characterization tests must pass unchanged.
+- Code comments and test names in the repo language of `Seny language:` (English without that line). Your report in the chat language.
 
 ## Steps
 1. **Characterization first.** If the story changes existing code without tests, write tests that pin its current behaviour and run them green. Then change it.
